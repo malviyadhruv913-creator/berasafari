@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bera Wildlife Safari Booking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Montserrat',sans-serif;}
+body{background:#050b08;color:#fff;overflow-x:hidden;}
+
+/* Loader */
+#loader{
+  position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9999;
+}
+#loader h1{color:#4cff9f;animation:blink 1.5s infinite;}
+
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+/* Navbar */
+nav{
+  position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;
+  padding:15px 50px;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);z-index:1000;
+}
+nav h2{color:#4cff9f;letter-spacing:2px;animation:slideDown 1s ease;}
+nav a{color:#fff;text-decoration:none;margin:0 15px;transition:0.3s;}
+nav a:hover{color:#4cff9f;}
+
+/* Hero */
+.hero{
+  height:100vh;
+  background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),url('https://images.unsplash.com/photo-1546182990-dffeafbe841d') center/cover;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.hero h1{font-size:70px;color:#4cff9f;animation:zoomText 2s ease;}
+.hero p{font-size:22px;margin:20px 0;animation:fadeUp 2s ease;}
+.hero button{
+  padding:15px 40px;border:none;border-radius:50px;font-size:18px;cursor:pointer;
+  background:#4cff9f;color:#000;animation:pulse 2s infinite;
+}
+
+/* Sections */
+section{padding:100px 10%;}
+.title{text-align:center;font-size:40px;color:#4cff9f;margin-bottom:50px;}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;}
+.card{
+  background:#0f1f17;padding:30px;border-radius:25px;text-align:center;
+  transform:rotateY(0deg);transition:0.6s;animation:float 4s infinite;
+}
+.card:hover{transform:rotateY(360deg) scale(1.1);box-shadow:0 0 30px #4cff9f;}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.gallery img{
+  width:100%;border-radius:20px;transition:0.5s;animation:zoomLoop 6s infinite alternate;
+}
+.gallery img:hover{transform:scale(1.2) rotate(3deg);}
+
+/* Booking */
+form{
+  max-width:500px;margin:auto;background:#0f1f17;padding:30px;border-radius:25px;
+  animation:slideUp 2s ease;
+}
+form input,form select,form button{
+  width:100%;padding:12px;margin:10px 0;border-radius:10px;border:none;
+}
+form button{background:#4cff9f;font-size:18px;cursor:pointer;}
+
+/* Floating WhatsApp */
+.whatsapp{
+  position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;
+  padding:15px 20px;border-radius:50px;font-size:18px;text-decoration:none;
+  animation:bounce 2s infinite;z-index:999;
+}
+
+footer{text-align:center;padding:20px;background:#000;}
+
+/* Animations */
+@keyframes slideDown{from{transform:translateY(-50px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+@keyframes fadeUp{from{transform:translateY(50px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+@keyframes zoomText{from{transform:scale(0.5);opacity:0;}to{transform:scale(1);opacity:1;}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,255,159,0.7);}70%{box-shadow:0 0 0 20px rgba(76,255,159,0);}100%{box-shadow:0 0 0 0 rgba(76,255,159,0);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes zoomLoop{from{transform:scale(1);}to{transform:scale(1.1);}}
+@keyframes slideUp{from{transform:translateY(100px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+</style>
+</head>
+<body onload="hideLoader()">
+
+<div id="loader"><h1>Loading Safari...</h1></div>
+
+<nav>
+<h2>Bera Safari</h2>
+<div>
+<a href="#home">Home</a>
+<a href="#safari">Safari</a>
+<a href="#gallery">Gallery</a>
+<a href="#booking">Booking</a>
+</div>
+</nav>
+
+<div class="hero" id="home">
+  <div>
+    <h1>Bera Wildlife Safari</h1>
+    <p>Leopard • Crocodile • Birding • Jungle Adventure</p>
+    <button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Safari</button>
+  </div>
+</div>
+
+<section id="safari">
+<h2 class="title">Our Safaris</h2>
+<div class="cards">
+  <div class="card">🐆 Leopard Safari</div>
+  <div class="card">🐊 Crocodile Safari</div>
+  <div class="card">🦩 Bird Watching</div>
+  <div class="card">🌊 Bera Dam Visit</div>
+</div>
+</section>
+
+<section id="gallery">
+<h2 class="title">Safari Gallery</h2>
+<div class="gallery">
+  <img src="https://images.unsplash.com/photo-1552410260-0fd9b577afa6">
+  <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+  <img src="https://images.unsplash.com/photo-1547721064-da6cfb341d50">
+  <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131">
+</div>
+</section>
+
+<section id="booking">
+<h2 class="title">Book Your Safari</h2>
+<form onsubmit="return sendWhatsApp()">
+  <input type="text" id="name" placeholder="Your Name" required>
+  <input type="tel" id="phone" placeholder="Mobile Number" required>
+  <input type="date" id="date" required>
+  <select id="package" required>
+    <option value="">Select Safari</option>
+    <option>Leopard Safari</option>
+    <option>Crocodile Safari</option>
+    <option>Bird Watching</option>
+    <option>Full Package</option>
+  </select>
+  <button type="submit">Send Inquiry on WhatsApp</button>
+</form>
+</section>
+
+<a class="whatsapp" href="https://wa.me/917597811117" target="_blank">💬 WhatsApp</a>
+
+<footer>
+<p>© 2026 Bera Wildlife Safari | Contact: 75978 11117</p>
+</footer>
+
+<script>
+function hideLoader(){
+  document.getElementById('loader').style.display='none';
+}
+
+function sendWhatsApp(){
+  var name=document.getElementById('name').value;
+  var phone=document.getElementById('phone').value;
+  var date=document.getElementById('date').value;
+  var pack=document.getElementById('package').value;
+
+  var msg="Hello, I want to book Safari:%0A"+
+          "Name: "+name+"%0A"+
+          "Mobile: "+phone+"%0A"+
+          "Date: "+date+"%0A"+
+          "Package: "+pack;
+
+  window.open("https://wa.me/917597811117?text="+msg,"_blank");
+  return false;
+}
+</script>
+
+</body>
+</html>
